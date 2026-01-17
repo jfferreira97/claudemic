@@ -1,0 +1,72 @@
+/* Claude Mic - Speech to Text Extension Styles */
+
+/* Mic button base styles */
+.claude-mic-btn {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+/* Mic icon default state */
+.claude-mic-btn .claude-mic-icon {
+  transition: all 0.2s ease;
+}
+
+/* Recording state - pulsing red animation */
+.claude-mic-btn.recording {
+  color: #ef4444 !important;
+}
+
+.claude-mic-btn.recording .claude-mic-icon {
+  color: #ef4444;
+  animation: pulse-recording 1.5s ease-in-out infinite;
+}
+
+/* Pulse animation for recording */
+@keyframes pulse-recording {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+/* Recording indicator dot (optional visual enhancement) */
+.claude-mic-btn.recording::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  background: #ef4444;
+  border-radius: 50%;
+  animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Hover state when not recording */
+.claude-mic-btn:not(.recording):hover .claude-mic-icon {
+  color: var(--text-200, #e5e5e5);
+}
+
+/* Active/pressed state */
+.claude-mic-btn:active {
+  transform: scale(0.95);
+}
+
+/* Wrapper styling to match Claude's UI */
+.claude-mic-wrapper {
+  position: relative;
+}

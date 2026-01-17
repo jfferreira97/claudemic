@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Claude Mic - Speech to Text",
+  "version": "1.0.0",
+  "description": "Add speech-to-text capability to Claude.ai",
+  "permissions": [],
+  "host_permissions": [
+    "https://claude.ai/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
